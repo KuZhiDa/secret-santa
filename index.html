@@ -333,14 +333,12 @@
       <div class="status" id="status"></div>
     </div>
 
-    <script type="module">
-      import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-      /* ====================== КОНФИГ SUPABASE ====================== */
-      const SUPABASE_URL = "https://qrlwsltznfaaehytgnsw.supabase.co";
-      const SUPABASE_KEY =
-        "sb_publishable_M2d5i1lxq-FrFvINRtiUHg_0nIt8IcB";
-      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    <script src="./supabase.min.js"></script>
+<script>
+  /* ====================== КОНФИГ SUPABASE ====================== */
+  const SUPABASE_URL = "https://qrlwsltznfaaehytgnsw.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_M2d5i1lxq-FrFvINRtiUHg_0nIt8IcB";
+  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
       /* ====================== ДАННЫЕ ====================== */
       const NAMES = [
