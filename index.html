@@ -174,11 +174,10 @@
       const REST = SUPABASE_URL + "/rest/v1/santa_state";
 
       const HEADERS = {
-        "apikey": SUPABASE_KEY,
-        "Authorization": "Bearer " + SUPABASE_KEY,
-        "Content-Type": "application/json",
-        "Prefer": "return=representation",
-      };
+  "apikey": SUPABASE_KEY,
+  "Content-Type": "application/json",
+  "Prefer": "return=representation",
+};
 
       async function loadState() {
         try {
