@@ -652,8 +652,7 @@
       });
 
       /* ====================== СТАРТ ====================== */
-      await loadState();
-      updateUI();
+      loadState().then(() => updateUI());
     </script>
   </body>
 </html>
