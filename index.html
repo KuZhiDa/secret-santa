@@ -5,196 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>🎄 Тайный Санта</title>
     <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
+      * { margin: 0; padding: 0; box-sizing: border-box; }
       body {
-        font-family:
-          "Segoe UI",
-          system-ui,
-          -apple-system,
-          sans-serif;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
         min-height: 100vh;
-        background: linear-gradient(
-          160deg,
-          #0b1a2b 0%,
-          #16263d 40%,
-          #1e3a5f 70%,
-          #2a1a3e 100%
-        );
-        color: #fff;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        overflow-x: hidden;
-        position: relative;
-        padding: 20px;
+        background: linear-gradient(160deg, #0b1a2b 0%, #16263d 40%, #1e3a5f 70%, #2a1a3e 100%);
+        color: #fff; display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        overflow-x: hidden; position: relative; padding: 20px;
       }
-
       .snowflake {
-        position: fixed;
-        top: -10px;
-        color: #fff;
-        font-size: 1em;
-        pointer-events: none;
-        animation: fall linear infinite;
-        opacity: 0.8;
-        z-index: 1;
+        position: fixed; top: -10px; color: #fff; font-size: 1em;
+        pointer-events: none; animation: fall linear infinite;
+        opacity: 0.8; z-index: 1;
       }
-      @keyframes fall {
-        to {
-          transform: translateY(105vh) rotate(360deg);
-        }
-      }
-
+      @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
       .garland {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 12px;
-        display: flex;
-        justify-content: space-around;
-        z-index: 2;
+        position: fixed; top: 0; left: 0; right: 0; height: 12px;
+        display: flex; justify-content: space-around; z-index: 2;
       }
       .bulb {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
+        width: 12px; height: 12px; border-radius: 50%;
         animation: glow 1.5s ease-in-out infinite alternate;
       }
-      .bulb:nth-child(odd) {
-        animation-delay: 0s;
-      }
-      .bulb:nth-child(even) {
-        animation-delay: 0.75s;
-      }
+      .bulb:nth-child(odd) { animation-delay: 0s; }
+      .bulb:nth-child(even) { animation-delay: 0.75s; }
       @keyframes glow {
-        from {
-          opacity: 0.3;
-          box-shadow: 0 0 4px currentColor;
-        }
-        to {
-          opacity: 1;
-          box-shadow: 0 0 18px 4px currentColor;
-        }
+        from { opacity: 0.3; box-shadow: 0 0 4px currentColor; }
+        to { opacity: 1; box-shadow: 0 0 18px 4px currentColor; }
       }
-
       .card {
-        position: relative;
-        z-index: 3;
+        position: relative; z-index: 3;
         background: rgba(255, 255, 255, 0.07);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
         border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 28px;
-        padding: 40px 36px;
-        max-width: 520px;
-        width: 100%;
-        text-align: center;
-        box-shadow:
-          0 20px 60px rgba(0, 0, 0, 0.5),
-          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        border-radius: 28px; padding: 40px 36px;
+        max-width: 520px; width: 100%; text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       }
-
       h1 {
-        font-size: 1.9rem;
-        margin-bottom: 6px;
+        font-size: 1.9rem; margin-bottom: 6px;
         background: linear-gradient(90deg, #ffd700, #ff6b6b, #4ecdc4);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: 0.5px;
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; letter-spacing: 0.5px;
       }
-      .subtitle {
-        color: #9db4cc;
-        font-size: 0.95rem;
-        margin-bottom: 28px;
-      }
-
-      .select-wrap {
-        margin-bottom: 24px;
-      }
-      label {
-        display: block;
-        margin-bottom: 8px;
-        color: #cfe0f0;
-        font-size: 0.9rem;
-      }
+      .subtitle { color: #9db4cc; font-size: 0.95rem; margin-bottom: 28px; }
+      .select-wrap { margin-bottom: 24px; }
+      label { display: block; margin-bottom: 8px; color: #cfe0f0; font-size: 0.9rem; }
       select {
-        width: 100%;
-        padding: 14px 18px;
-        border-radius: 14px;
+        width: 100%; padding: 14px 18px; border-radius: 14px;
         border: 1px solid rgba(255, 255, 255, 0.2);
-        background: rgba(0, 0, 0, 0.35);
-        color: #fff;
-        font-size: 1.05rem;
-        outline: none;
-        cursor: pointer;
+        background: rgba(0, 0, 0, 0.35); color: #fff;
+        font-size: 1.05rem; outline: none; cursor: pointer;
         transition: border 0.2s;
       }
-      select:focus {
-        border-color: #ffd700;
-      }
-      select option {
-        background: #16263d;
-        color: #fff;
-      }
-
+      select:focus { border-color: #ffd700; }
+      select option { background: #16263d; color: #fff; }
       .btn {
-        width: 100%;
-        padding: 16px;
-        border: none;
-        border-radius: 16px;
-        font-size: 1.15rem;
-        font-weight: 700;
-        cursor: pointer;
-        letter-spacing: 0.5px;
-        color: #1a1a2e;
-        background: linear-gradient(
-          135deg,
-          #ffd700 0%,
-          #ffb347 50%,
-          #ff6b6b 100%
-        );
+        width: 100%; padding: 16px; border: none; border-radius: 16px;
+        font-size: 1.15rem; font-weight: 700; cursor: pointer;
+        letter-spacing: 0.5px; color: #1a1a2e;
+        background: linear-gradient(135deg, #ffd700 0%, #ffb347 50%, #ff6b6b 100%);
         box-shadow: 0 8px 24px rgba(255, 180, 71, 0.35);
-        transition:
-          transform 0.15s,
-          box-shadow 0.2s,
-          filter 0.2s;
+        transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
       }
       .btn:hover:not(:disabled) {
         transform: translateY(-2px);
         box-shadow: 0 12px 30px rgba(255, 180, 71, 0.5);
         filter: brightness(1.07);
       }
-      .btn:active:not(:disabled) {
-        transform: translateY(0);
-      }
+      .btn:active:not(:disabled) { transform: translateY(0); }
       .btn:disabled {
-        opacity: 0.45;
-        cursor: not-allowed;
-        filter: grayscale(0.4);
-        box-shadow: none;
+        opacity: 0.45; cursor: not-allowed;
+        filter: grayscale(0.4); box-shadow: none;
       }
-
-      .wheel-area {
-        position: relative;
-        width: 300px;
-        height: 300px;
-        margin: 0 auto 26px;
-      }
+      .wheel-area { position: relative; width: 300px; height: 300px; margin: 0 auto 26px; }
       .wheel-pointer {
-        position: absolute;
-        top: -8px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 0;
-        height: 0;
+        position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+        width: 0; height: 0;
         border-left: 14px solid transparent;
         border-right: 14px solid transparent;
         border-top: 26px solid #ffd700;
@@ -202,98 +90,44 @@
         z-index: 6;
       }
       .wheel-ring {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
+        position: absolute; inset: 0; border-radius: 50%;
         border: 6px solid #ffd700;
-        box-shadow:
-          0 0 30px rgba(255, 215, 0, 0.35),
-          inset 0 0 30px rgba(0, 0, 0, 0.6);
+        box-shadow: 0 0 30px rgba(255, 215, 0, 0.35), inset 0 0 30px rgba(0, 0, 0, 0.6);
       }
       canvas#wheel {
-        width: 100%;
-        height: 100%;
-        border-radius: 50%;
-        display: block;
+        width: 100%; height: 100%; border-radius: 50%; display: block;
         transition: transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
       }
-
       .result {
-        margin-top: 6px;
-        padding: 18px;
-        border-radius: 16px;
+        margin-top: 6px; padding: 18px; border-radius: 16px;
         background: rgba(255, 215, 0, 0.1);
         border: 1px dashed rgba(255, 215, 0, 0.5);
-        font-size: 1.05rem;
-        display: none;
+        font-size: 1.05rem; display: none;
       }
-      .result.show {
-        display: block;
-        animation: pop 0.45s ease;
-      }
-      .result strong {
-        display: block;
-        font-size: 1.5rem;
-        margin-top: 6px;
-        color: #ffd700;
-      }
+      .result.show { display: block; animation: pop 0.45s ease; }
+      .result strong { display: block; font-size: 1.5rem; margin-top: 6px; color: #ffd700; }
       @keyframes pop {
-        0% {
-          transform: scale(0.85);
-          opacity: 0;
-        }
-        60% {
-          transform: scale(1.05);
-        }
-        100% {
-          transform: scale(1);
-          opacity: 1;
-        }
+        0% { transform: scale(0.85); opacity: 0; }
+        60% { transform: scale(1.05); }
+        100% { transform: scale(1); opacity: 1; }
       }
-
       .done-box {
-        display: none;
-        padding: 26px 18px;
-        border-radius: 18px;
+        display: none; padding: 26px 18px; border-radius: 18px;
         background: rgba(78, 205, 196, 0.12);
         border: 1px solid rgba(78, 205, 196, 0.4);
       }
-      .done-box.show {
-        display: block;
-        animation: pop 0.45s ease;
-      }
-      .done-box .emoji {
-        font-size: 2.4rem;
-        display: block;
-        margin-bottom: 10px;
-      }
-      .done-box strong {
-        color: #4ecdc4;
-        font-size: 1.3rem;
-      }
-
-      .hidden {
-        display: none !important;
-      }
-      .status {
-        margin-top: 14px;
-        font-size: 0.82rem;
-        color: #7f97b0;
-      }
-
+      .done-box.show { display: block; animation: pop 0.45s ease; }
+      .done-box .emoji { font-size: 2.4rem; display: block; margin-bottom: 10px; }
+      .done-box strong { color: #4ecdc4; font-size: 1.3rem; }
+      .hidden { display: none !important; }
+      .status { margin-top: 14px; font-size: 0.82rem; color: #7f97b0; }
       .error {
-        margin-top: 12px;
-        padding: 12px;
-        border-radius: 12px;
+        margin-top: 12px; padding: 12px; border-radius: 12px;
         background: rgba(255, 107, 107, 0.15);
         border: 1px solid rgba(255, 107, 107, 0.4);
-        color: #ff9f9f;
-        font-size: 0.9rem;
-        display: none;
+        color: #ff9f9f; font-size: 0.9rem; display: none;
       }
-      .error.show {
-        display: block;
-      }
+      .error.show { display: block; }
     </style>
   </head>
   <body>
@@ -333,44 +167,59 @@
       <div class="status" id="status"></div>
     </div>
 
-    <script src="./supabase.min.js"></script>
-<script>
-  /* ====================== КОНФИГ SUPABASE ====================== */
-  const SUPABASE_URL = "https://qrlwsltznfaaehytgnsw.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_M2d5i1lxq-FrFvINRtiUHg_0nIt8IcB";
-  const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    <script>
+      /* ====================== КОНФИГ SUPABASE (REST) ====================== */
+      const SUPABASE_URL = "https://qrlwsltznfaaehytgnsw.supabase.co";
+      const SUPABASE_KEY = "sb_publishable_M2d5i1lxq-FrFvINRtiUHg_0nIt8IcB";
+      const REST = SUPABASE_URL + "/rest/v1/santa_state";
+
+      const HEADERS = {
+        "apikey": SUPABASE_KEY,
+        "Authorization": "Bearer " + SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+      };
+
+      async function loadState() {
+        try {
+          const res = await fetch(REST + "?id=eq.1&select=picked_by,taken_by", {
+            headers: HEADERS,
+          });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const rows = await res.json();
+          const row = rows[0] || { picked_by: {}, taken_by: {} };
+          state.pickedBy = row.picked_by || {};
+          state.takenBy = row.taken_by || {};
+          return true;
+        } catch (e) {
+          console.error("Ошибка загрузки:", e);
+          statusEl.textContent = "Ошибка подключения к базе";
+          return false;
+        }
+      }
+
+      async function saveState() {
+        const res = await fetch(REST + "?id=eq.1", {
+          method: "PATCH",
+          headers: HEADERS,
+          body: JSON.stringify({
+            picked_by: state.pickedBy,
+            taken_by: state.takenBy,
+          }),
+        });
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error("HTTP " + res.status + ": " + text);
+        }
+      }
 
       /* ====================== ДАННЫЕ ====================== */
-      const NAMES = [
-        "Дедушка",
-        "Ира",
-        "Лера",
-        "Дима",
-        "Сережа",
-        "Коля",
-        "Даша",
-      ];
-
-      const COLORS = [
-        "#ff6b6b",
-        "#ffd93d",
-        "#6bcB77",
-        "#4d96ff",
-        "#c780e8",
-        "#ff9f43",
-        "#48dbfb",
-      ];
+      const NAMES = ["Дедушка", "Ира", "Лера", "Дима", "Сережа", "Коля", "Даша"];
+      const COLORS = ["#ff6b6b","#ffd93d","#6bcB77","#4d96ff","#c780e8","#ff9f43","#48dbfb"];
 
       /* ====================== ГИРЛЯНДА ====================== */
       (function buildGarland() {
-        const colors = [
-          "#ff6b6b",
-          "#ffd93d",
-          "#6bcB77",
-          "#4d96ff",
-          "#c780e8",
-          "#ff9f43",
-        ];
+        const colors = ["#ff6b6b","#ffd93d","#6bcB77","#4d96ff","#c780e8","#ff9f43"];
         const g = document.getElementById("garland");
         for (let i = 0; i < 40; i++) {
           const b = document.createElement("div");
@@ -384,7 +233,7 @@
 
       /* ====================== СНЕГ ====================== */
       (function snow() {
-        const flakes = ["❄", "❅", "❆", "✦", "✧"];
+        const flakes = ["❄","❅","❆","✦","✧"];
         for (let i = 0; i < 50; i++) {
           const f = document.createElement("div");
           f.className = "snowflake";
@@ -423,32 +272,6 @@
       let currentUser = null;
       let isSpinning = false;
 
-      /* ====================== ЗАГРУЗКА / СОХРАНЕНИЕ ====================== */
-      async function loadState() {
-        const { data, error } = await supabase
-          .from("santa_state")
-          .select("picked_by, taken_by")
-          .eq("id", 1)
-          .single();
-
-        if (error) {
-          console.error("Ошибка загрузки:", error);
-          statusEl.textContent = "Ошибка подключения к базе";
-          return false;
-        }
-        state.pickedBy = data.picked_by || {};
-        state.takenBy = data.taken_by || {};
-        return true;
-      }
-
-      async function saveState() {
-        const { error } = await supabase
-          .from("santa_state")
-          .update({ picked_by: state.pickedBy, taken_by: state.takenBy })
-          .eq("id", 1);
-        if (error) throw error;
-      }
-
       /* ====================== ЛОГИКА ====================== */
       select.addEventListener("change", () => {
         currentUser = select.value || null;
@@ -483,10 +306,9 @@
         drawWheel(candidates);
 
         spinBtn.disabled = candidates.length === 0;
-        spinBtn.textContent =
-          candidates.length === 0
-            ? "Нет доступных вариантов 😔"
-            : "🎡 Крутить колесо";
+        spinBtn.textContent = candidates.length === 0
+          ? "Нет доступных вариантов 😔"
+          : "🎡 Крутить колесо";
 
         statusEl.textContent = `Осталось неразыгранных: ${candidates.length}`;
       }
@@ -501,9 +323,7 @@
         ctx.clearRect(0, 0, 300, 300);
         if (n === 0) return;
 
-        const cx = 150,
-          cy = 150,
-          R = 145;
+        const cx = 150, cy = 150, R = 145;
         const arc = (Math.PI * 2) / n;
 
         for (let i = 0; i < n; i++) {
@@ -528,8 +348,7 @@
           ctx.textAlign = "right";
           ctx.textBaseline = "middle";
           ctx.fillStyle = isAvailable ? "#1a1a2e" : "#7f97b0";
-          ctx.font =
-            "bold " + Math.max(11, Math.min(16, 220 / n)) + "px Segoe UI";
+          ctx.font = "bold " + Math.max(11, Math.min(16, 220 / n)) + "px Segoe UI";
           ctx.fillText(name, R - 14, 0);
           ctx.restore();
         }
@@ -552,7 +371,6 @@
       spinBtn.addEventListener("click", async () => {
         if (isSpinning || !currentUser) return;
 
-        // Перечитываем актуальное состояние перед прокруткой
         await loadState();
         updateUI();
 
@@ -564,8 +382,7 @@
         resultBox.classList.remove("show");
         errorBox.classList.remove("show");
 
-        const winner =
-          candidates[Math.floor(Math.random() * candidates.length)];
+        const winner = candidates[Math.floor(Math.random() * candidates.length)];
         const winnerIndex = NAMES.indexOf(winner);
         const n = NAMES.length;
         const arcDeg = 360 / n;
@@ -576,16 +393,13 @@
         canvas.style.transition = "none";
         canvas.style.transform = "rotate(0deg)";
         void canvas.offsetWidth;
-        canvas.style.transition =
-          "transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)";
+        canvas.style.transition = "transform 4.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)";
         canvas.style.transform = `rotate(${finalAngle}deg)`;
 
         setTimeout(async () => {
-          // Перед сохранением ещё раз проверяем, не занял ли кто-то участника
           await loadState();
           if (state.takenBy[winner] && state.takenBy[winner] !== currentUser) {
-            errorBox.textContent =
-              "Кто-то уже разобрал этого участника. Попробуйте ещё раз.";
+            errorBox.textContent = "Кто-то уже разобрал этого участника. Попробуйте ещё раз.";
             errorBox.classList.add("show");
             isSpinning = false;
             updateUI();
