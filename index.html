@@ -172,7 +172,6 @@
 
       const HEADERS = {
         "apikey": SUPABASE_KEY,
-        "Content-Type": "application/json",
       };
 
       async function loadState() {
@@ -194,19 +193,22 @@
       }
 
       async function saveState() {
-        const res = await fetch(REST + "?id=eq.1", {
-          method: "PATCH",
-          headers: HEADERS,
-          body: JSON.stringify({
-            picked_by: state.pickedBy,
-            taken_by: state.takenBy,
-          }),
-        });
-        if (!res.ok) {
-          const text = await res.text();
-          throw new Error("HTTP " + res.status + ": " + text);
-        }
-      }
+  const res = await fetch(REST + "?id=eq.1", {
+    method: "PATCH",
+    headers: {
+      "apikey": SUPABASE_KEY,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      picked_by: state.pickedBy,
+      taken_by: state.takenBy,
+    }),
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error("HTTP " + res.status + ": " + text);
+  }
+}
 
       /* ====================== ДАННЫЕ ====================== */
       const NAMES = ["Дедушка", "Ира", "Лера", "Дима", "Сережа", "Коля", "Даша"];
