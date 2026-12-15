@@ -159,9 +159,6 @@
       <div class="done-box" id="doneBox">
         <span class="emoji">🎅</span>
         <strong>Вы уже крутили колесо!</strong>
-        <p style="margin-top: 10px; color: #cfe0f0">
-          Ваш подопечный: <strong id="doneName"></strong>
-        </p>
       </div>
 
       <div class="status" id="status"></div>
@@ -171,13 +168,13 @@
       /* ====================== КОНФИГ SUPABASE (REST) ====================== */
       const SUPABASE_URL = "https://qrlwsltznfaaehytgnsw.supabase.co";
       const SUPABASE_KEY = "sb_publishable_M2d5i1lxq-FrFvINRtiUHg_0nIt8IcB";
-      const REST = "https://santa-proxy.daminovd2005.workers.dev/proxy/rest/v1/santa_state";;
+      const REST = "https://santa-proxy.daminovd2005.workers.dev/proxy/rest/v1/santa_state";
 
       const HEADERS = {
-  "apikey": SUPABASE_KEY,
-  "Content-Type": "application/json",
-  "Prefer": "return=representation",
-};
+        "apikey": SUPABASE_KEY,
+        "Content-Type": "application/json",
+        "Prefer": "return=representation",
+      };
 
       async function loadState() {
         try {
@@ -256,7 +253,6 @@
       const errorBox = document.getElementById("error");
       const pickBlock = document.getElementById("pickBlock");
       const doneBox = document.getElementById("doneBox");
-      const doneName = document.getElementById("doneName");
       const statusEl = document.getElementById("status");
 
       NAMES.forEach((n) => {
@@ -293,7 +289,6 @@
         if (state.pickedBy[currentUser]) {
           pickBlock.classList.add("hidden");
           doneBox.classList.add("show");
-          doneName.textContent = state.pickedBy[currentUser];
           return;
         }
 
@@ -302,7 +297,7 @@
         wheelArea.style.display = "block";
 
         const candidates = getCandidates(currentUser);
-        drawWheel(candidates);
+        drawWheel();
 
         spinBtn.disabled = candidates.length === 0;
         spinBtn.textContent = candidates.length === 0
@@ -317,7 +312,7 @@
       }
 
       /* ====================== РИСОВАНИЕ ====================== */
-      function drawWheel(candidates) {
+      function drawWheel() {
         const n = NAMES.length;
         ctx.clearRect(0, 0, 300, 300);
         if (n === 0) return;
@@ -329,13 +324,12 @@
           const name = NAMES[i];
           const start = -Math.PI / 2 + i * arc;
           const end = start + arc;
-          const isAvailable = candidates.includes(name);
 
           ctx.beginPath();
           ctx.moveTo(cx, cy);
           ctx.arc(cx, cy, R, start, end);
           ctx.closePath();
-          ctx.fillStyle = isAvailable ? COLORS[i % COLORS.length] : "#3a4a60";
+          ctx.fillStyle = COLORS[i % COLORS.length];
           ctx.fill();
           ctx.strokeStyle = "rgba(255,255,255,.25)";
           ctx.lineWidth = 2;
@@ -346,7 +340,7 @@
           ctx.rotate(start + arc / 2);
           ctx.textAlign = "right";
           ctx.textBaseline = "middle";
-          ctx.fillStyle = isAvailable ? "#1a1a2e" : "#7f97b0";
+          ctx.fillStyle = "#1a1a2e";
           ctx.font = "bold " + Math.max(11, Math.min(16, 220 / n)) + "px Segoe UI";
           ctx.fillText(name, R - 14, 0);
           ctx.restore();
@@ -425,7 +419,6 @@
           setTimeout(() => {
             pickBlock.classList.add("hidden");
             doneBox.classList.add("show");
-            doneName.textContent = winner;
           }, 10000);
         }, 4700);
       });
